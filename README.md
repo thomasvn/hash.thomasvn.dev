@@ -1,6 +1,6 @@
 # hash.thomasvn.dev
 
-How hashes and one-way functions work. Play first (find collisions, crack a hash, lock and unlock with toy RSA, clock math), then learn why in short lessons you can check by hand.
+How websites store passwords, as four levels you break into: a disguise (shift letters), a lossy hash (sum mod 100), more outputs (mixing up to SHA-256), then salt and slow hashing. Each break shows what the next level fixes.
 
 ## Running locally
 

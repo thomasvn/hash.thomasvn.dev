@@ -1,4 +1,5 @@
 # TODO
 
+- **Math of functions**: lessons that tie each level back to functions in math, at the most basic level. f(x) = x + 1 can be undone (inverse f⁻¹(x) = x − 1, level 1); f(x) = x mod 100 can't, because many x share one output (not one-to-one, level 2); mixing and huge outputs (level 3). Doesn't need to be tied to the games.
 - **RSA**: a trapdoor level after the password levels. Reuse the toy RSA calculator (p = 3, q = 11, e = 3, d = 7: 4 → 31 → 4).
 - **Quantum**: a short ending that ties the site to the news. Hashed passwords survive quantum computers (Grover only halves the strength), but RSA and elliptic curves don't (Shor).
