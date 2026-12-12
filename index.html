@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hashes · thomasvn</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <aside>
+      <h1><a href="#">Hashes</a></h1>
+      <p class="muted">How one-way math keeps secrets, from first principles.</p>
+      <nav>
+        <a href="#clock">1. Clock math</a>
+        <a href="#lab">2. Toy hash lab</a>
+        <a href="#break">3. Break my hash</a>
+        <a href="#rsa">4. Toy RSA</a>
+        <a href="#quantum">5. Quantum</a>
+      </nav>
+    </aside>
+    <main>
+      <p>A <b>hash</b> turns any input into a short, fixed-size fingerprint. It's easy to compute and practically impossible to undo. Functions sit on a spectrum:</p>
+      <table>
+        <tr><th>Reversible</th><th>Trapdoor</th><th>One-way</th><th>Lossy</th></tr>
+        <tr><td>Caesar cipher</td><td>RSA</td><td>SHA-256</td><td>x mod 10</td></tr>
+        <tr class="muted"><td>anyone undoes it</td><td>only the key holder undoes it</td><td>nobody undoes it</td><td>the information is gone</td></tr>
+      </table>
+
+      <section id="clock">
+        <h2>1. Clock math</h2>
+        <p>Hashing starts with <b>mod</b>: divide and keep only the remainder. A clock does this. 27 hours after midnight is 3 o'clock, because 27 = 2 × 12 + 3. The "2" is thrown away.</p>
+        <label>Hours after midnight <input id="hours" type="number" value="27" min="0" /></label>
+        <div class="row">
+          <svg id="face" viewBox="-50 -50 100 100" width="160" height="160"></svg>
+          <pre id="clock-out"></pre>
+        </div>
+        <p>Knowing only "3 o'clock", you can't tell whether 3, 15, 27, or 1,011 hours passed. That's the simplest one-way step: easy forward, ambiguous backward.</p>
+        <p class="muted">In real life: what weekday is 100 days from Saturday? 100 mod 7 = 2, so Monday. The last digit of your credit card number is a mod 10 check that catches typos.</p>
+      </section>
+
+      <section id="lab">
+        <h2>2. Toy hash lab</h2>
+        <p>Turn letters into numbers (A=1 … Z=26) and mix them. Try CAT, then ACT.</p>
+        <label>Word <input id="word" value="CAT" /></label>
+        <h3>Toy #1: add the letters, mod 10</h3>
+        <pre id="toy1"></pre>
+        <p>Weak: CAT and ACT collide because addition ignores order. With only 10 outputs, any 11 words must include a collision.</p>
+        <h3>Toy #2: multiply by 31, add the letter, mod 100</h3>
+        <pre id="toy2"></pre>
+        <p>Better: each letter's effect now depends on its position, so order matters. Real hashes repeat this kind of mixing many times.</p>
+        <h3>Real: SHA-256 (64 rounds of mixing, 2<sup>256</sup> outputs)</h3>
+        <pre id="sha"></pre>
+        <p>Change one letter and about half the output bits flip. This is the <b>avalanche effect</b>: similar inputs give unrelated fingerprints, so the output leaks no clues.</p>
+        <p class="muted">In real life: Git names every commit by its hash. Download pages list a file's SHA-256 so you can check it wasn't tampered with. Websites store a hash of your password, never the password.</p>
+      </section>
+
+      <section id="break">
+        <h2>3. Break my hash</h2>
+        <p>Reversing a good hash means guessing: hash 0, 1, 2, … until the fingerprint matches. Here's the start of the SHA-256 fingerprint of a secret word:</p>
+        <pre id="target"></pre>
+        <p>Find any input whose hash starts the same way. Each extra hex digit multiplies the work by 16.</p>
+        <div class="buttons">
+          <button data-digits="2">2 digits</button>
+          <button data-digits="3">3 digits</button>
+          <button data-digits="4">4 digits</button>
+          <button data-digits="5">5 digits</button>
+        </div>
+        <pre id="break-out">Pick a difficulty.</pre>
+        <p>Toy #1 breaks in one guess: CAT hashes to 4, and so does "D". SHA-256 has 64 hex digits.</p>
+        <p class="muted">In real life: Bitcoin mining is this exact game. Miners race to find an input whose hash starts with enough zeros.</p>
+      </section>
+
+      <section id="rsa">
+        <h2>4. Toy RSA: a one-way function with a secret back door</h2>
+        <p>Multiplying two primes is easy. Splitting the product back into primes is hard. RSA uses this so anyone can lock a number, but only the person who knows the primes can unlock it.</p>
+        <div class="row inputs">
+          <label>Prime p <input id="p" type="number" value="3" /></label>
+          <label>Prime q <input id="q" type="number" value="11" /></label>
+          <label>Public e <input id="e" type="number" value="3" /></label>
+          <label>Message x <input id="x" type="number" value="4" /></label>
+        </div>
+        <pre id="rsa-out"></pre>
+        <p>The secret d comes from p and q. With n = 33, an attacker factors it instantly. With a 600-digit n, the best computers would need longer than the age of the universe.</p>
+        <p class="muted">In real life: RSA signs software updates and secured the padlock in your browser for decades.</p>
+      </section>
+
+      <section id="quantum">
+        <h2>5. Why it's in the news: quantum computers</h2>
+        <p>Nobody has proven any of these functions are one-way. They're hard because smart people have failed to reverse them for decades. A large quantum computer would change some of them:</p>
+        <table>
+          <tr><th>Hard problem</th><th>Used in</th><th>Quantum computer</th></tr>
+          <tr><td>Factoring</td><td>RSA</td><td>Broken (Shor's algorithm)</td></tr>
+          <tr><td>Discrete log</td><td>Diffie-Hellman key exchange</td><td>Broken (Shor's algorithm)</td></tr>
+          <tr><td>Elliptic curves</td><td>Bitcoin wallets, Signal, HTTPS</td><td>Broken (Shor's algorithm)</td></tr>
+          <tr><td>Hashing</td><td>SHA-256, passwords, Git</td><td>Weakened: 256 bits act like 128 (Grover's algorithm), still safe</td></tr>
+          <tr><td>Noisy lattices</td><td>ML-KEM, post-quantum HTTPS</td><td>Safe, as far as anyone knows</td></tr>
+        </table>
+        <p>That's why browsers and messaging apps are switching to lattice-based keys now: attackers can record today's traffic and decrypt it once quantum computers arrive.</p>
+      </section>
+    </main>
+  </body>
+</html>

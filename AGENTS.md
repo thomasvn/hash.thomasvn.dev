@@ -1,0 +1,6 @@
+# AGENTS.md
+
+- **No dependencies**: plain HTML, CSS and one `app.js` module. No npm, no build step, no libraries.
+- **Simple and concise**: the least code and the fewest words that teach the idea. Every chapter pairs real math the reader can check by hand with an everyday use.
+- **Style**: matches repairs.thomasvn.dev: white, sans-serif, mono headings, square boxes, orange accent.
+- **README**: update it in the same change when it goes stale.
