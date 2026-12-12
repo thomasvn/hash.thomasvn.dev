@@ -46,9 +46,21 @@ aside h1 a {
   text-decoration: none;
 }
 
+nav h2 {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 nav a {
   display: block;
-  padding: 0.4rem 0;
+  padding: 0.3rem 0;
+}
+
+nav a.active {
+  font-weight: 600;
+  color: var(--accent);
 }
 
 main {
@@ -66,13 +78,13 @@ main table,
   margin-top: 0.75rem;
 }
 
-section {
-  margin-top: 3rem;
+main h1 {
+  font-size: 1.4rem;
 }
 
-h2 {
-  font-size: 1.1rem;
-  text-transform: uppercase;
+summary {
+  margin-top: 0.75rem;
+  cursor: pointer;
 }
 
 h3 {
@@ -166,6 +178,15 @@ th {
   aside {
     position: static;
     border-bottom: 1px solid var(--line);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+  nav h2 {
+    flex-basis: 100%;
+    margin-top: 0.5rem;
   }
   main {
     border-left: none;

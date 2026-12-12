@@ -6,7 +6,17 @@ const sha256 = async (s) =>
     .map((b) => b.toString(16).padStart(2, '0'))
     .join('')
 
-// 1. Clock math
+// Tabs: show only the section named in the URL
+const show = () => {
+  const id = location.hash.slice(1) || 'collide'
+  document.querySelectorAll('main > section').forEach((s) => (s.hidden = s.id !== id))
+  document.querySelectorAll('nav a').forEach((a) => a.classList.toggle('active', a.hash === `#${id}`))
+  scrollTo(0, 0)
+}
+addEventListener('hashchange', show)
+show()
+
+// Clock
 $('face').innerHTML =
   '<circle r="48" fill="none" stroke="currentColor" />' +
   [...Array(12)]
@@ -22,33 +32,35 @@ const clock = () => {
   $('clock-out').textContent = `${h} = ${Math.floor(h / 12)} × 12 + ${h % 12}\n${h} mod 12 = ${h % 12}\n\nKept: ${h % 12}\nThrown away: ${Math.floor(h / 12)}`
 }
 
-// 2. Toy hash lab
-const lab = async () => {
-  const w = letters($('word').value)
+// Collide
+const toy1 = (w) => w.reduce((s, c) => s + num(c), 0) % 10
+const toy2 = (w) => w.reduce((h, c) => (h * 31 + num(c)) % 100, 0)
+const math = (w) => {
   const sum = w.reduce((s, c) => s + num(c), 0)
-  $('toy1').textContent = `${w.map((c) => `${c}=${num(c)}`).join(' + ')} = ${sum}\n${sum} mod 10 = ${sum % 10}`
-
   let h = 0
-  $('toy2').textContent =
-    'h = 0\n' +
-    w.map((c) => `${c}: (${h} × 31 + ${num(c)}) mod 100 = ${(h = (h * 31 + num(c)) % 100)}`).join('\n') +
-    `\nhash = ${h}`
-
-  // Avalanche: change the last letter to the next one (Z wraps to A)
-  const word = w.join('')
-  const last = w.at(-1) || 'A'
-  const twin = word.slice(0, -1) + String.fromCharCode(((num(last) % 26) + 65))
-  const [a, b] = await Promise.all([sha256(word), sha256(twin)])
+  const steps = w.map((c) => `(${h} × 31 + ${num(c)}) mod 100 = ${(h = (h * 31 + num(c)) % 100)}`)
+  return `${w.join('')}\n  Toy #1: ${w.map(num).join(' + ')} = ${sum}, mod 10 = ${sum % 10}\n  Toy #2: ${steps.join(' → ')}`
+}
+const collide = async () => {
+  const [a, b] = ['a', 'b'].map((id) => letters($(id).value))
+  const [sa, sb] = await Promise.all([a, b].map((w) => sha256(w.join(''))))
   let flipped = 0
   for (let i = 0; i < 64; i += 8) {
-    let x = parseInt(a.slice(i, i + 8), 16) ^ parseInt(b.slice(i, i + 8), 16)
+    let x = parseInt(sa.slice(i, i + 8), 16) ^ parseInt(sb.slice(i, i + 8), 16)
     for (; x; x >>>= 1) flipped += x & 1
   }
-  const mark = [...b].map((c, i) => (c === a[i] ? c : `<mark>${c}</mark>`)).join('')
-  $('sha').innerHTML = `${word.padEnd(twin.length)}  ${a}\n${twin}  ${mark}\n\n${flipped} of 256 bits flipped`
+  const same = a.join('') === b.join('')
+  const row = (name, x, y, note = '') =>
+    `<tr><td>${name}</td><td>${x}</td><td>${y}</td><td>${!same && x === y ? '<mark>collision!</mark>' : note}</td></tr>`
+  $('collide-out').innerHTML =
+    '<tr><th>Hash</th><th>Word 1</th><th>Word 2</th><th></th></tr>' +
+    row('Toy #1 (10 outputs)', toy1(a), toy1(b)) +
+    row('Toy #2 (100 outputs)', toy2(a), toy2(b)) +
+    row('SHA-256 (2<sup>256</sup> outputs)', sa.slice(0, 10) + '…', sb.slice(0, 10) + '…', `${flipped} of 256 bits differ`)
+  $('collide-math').textContent = same ? 'Use two different words.' : `${math(a)}\n\n${math(b)}`
 }
 
-// 3. Break my hash
+// Crack
 const secret = 'pizza'
 const target = await sha256(secret)
 $('target').textContent = target
@@ -78,7 +90,7 @@ document.querySelectorAll('[data-digits]').forEach((btn) => {
   }
 })
 
-// 4. Toy RSA
+// Unlock
 const isPrime = (n) => n > 1 && [...Array(n).keys()].slice(2).every((i) => n % i)
 const powMod = (b, e, m) => {
   let r = 1
@@ -103,8 +115,8 @@ const rsa = () => {
 }
 
 $('hours').oninput = clock
-$('word').oninput = lab
+for (const id of ['a', 'b']) $(id).oninput = collide
 for (const id of ['p', 'q', 'e', 'x']) $(id).oninput = rsa
 clock()
-lab()
+collide()
 rsa()

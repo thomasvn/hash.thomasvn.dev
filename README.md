@@ -1,6 +1,6 @@
 # hash.thomasvn.dev
 
-How hashes and one-way functions work, explained with toy examples you can check by hand: clock math, two toy hashes next to SHA-256, a brute-force game, toy RSA, and what quantum computers change.
+How hashes and one-way functions work. Play first (find collisions, crack a hash, lock and unlock with toy RSA, clock math), then learn why in short lessons you can check by hand.
 
 ## Running locally
 
