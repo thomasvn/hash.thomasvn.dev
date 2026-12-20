@@ -16,7 +16,8 @@
 - [x] **One-line masthead**: level and lesson pages show one line, "Hashes / Passwords / 1. Disguise"; the landing page keeps the full header.
 - [x] **Easier level 2**: dana's password is "bad" (2 + 1 + 4 = 7), so one letter, "g", collides.
 - [x] **One-way first**: "What's a hash" opens with the one-way idea (easy X → Y, very hard Y → X), why sites store password hashes, and that the only attack is guessing.
-- [ ] **Coherence**: hook the repo up to Coherence like the user's other repos.
+- [x] **Coherence**: connected; its GitHub app reviews every PR.
+- [x] **Coherence replies (PR #2)**: applied the agreed fixes ("Learn:", "hash is a one-way function…" on level 2, "get cracked", "blockchains", no comma in the cryptography line). Open: less abstract titles for "Disguise" and "Throw away" (the user wants level 2's to say it's about mod).
 
 ## Later
 
@@ -33,3 +34,13 @@
   - Chain of blocks: edit an old block and watch every later hash break.
   - Proof of stake: pick validators in proportion to stake, compared with mining.
   - Merkle tree: prove one transaction is in a block with a few hashes.
+
+## Pedagogy (review, not started; in priority order)
+
+1. **Play before explaining**: cut the pre-play explanations and the home-page morals; name each concept only in the win text.
+2. **Make salt visible**: L3 hashes each guess once for all rows; L4 redoes it per user and shows the cost difference, projected to 10 million passwords. Today both make 76 guesses, so L4's win text contradicts the screen.
+3. **Guess box**: replace the L3/L4 buttons with a box that tries every account; unlock the leaked list after a few misses; win on cracks, not clicks. New L3/L4 passwords, since sunshine and dragon are decoded in L1.
+4. **Show the payoff**: scroll to the win text (below the fold on phones); make wrong answers teach ("dbu → ecv"); accept capitals; fix L3's stale "logs in as alice" text and L2's "different password" message when the player types "bad".
+5. **Rebuild Learn** in level order with the definition last, and fix its errors: 2^256 ≈ 10^77 is fewer than ~10^80 atoms, where mod loses information, and the Luhn comparison.
+
+Open decisions: split L3? In L2, drop mod or make it actually wrap?

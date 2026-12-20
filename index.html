@@ -33,13 +33,13 @@
           <li><a href="#level3">More outputs</a> <i>Too many outputs to find a collision, so guess instead.</i></li>
           <li><a href="#level4">Salt and slow</a> <i>Make every guess cost time.</i></li>
         </ol>
-        <p>Lesson: <a href="#hash">What's a hash</a></p>
+        <p>Learn: <a href="#hash">What's a hash</a></p>
 
         <h2 class="coming">Cryptography <small>coming soon</small></h2>
-        <p class="coming"><i>Trapdoors like RSA, and what quantum computers break.</i></p>
+        <p class="coming"><i>Trapdoors like RSA and what quantum computers break.</i></p>
 
         <h2 class="coming">Blockchain <small>coming soon</small></h2>
-        <p class="coming"><i>Proof of work, chains of blocks, and Merkle trees.</i></p>
+        <p class="coming"><i>Proof of work, blockchains, and Merkle trees.</i></p>
       </section>
 
       <section id="level1">
@@ -64,7 +64,7 @@
       <section id="level2">
         <h1>Level 2: Throw information away</h1>
         <p>This site turns letters into numbers (a = 1 … z = 26), adds them up, and keeps only the remainder after dividing by 100. That's <b>mod 100</b>: 109 mod 100 = 9.</p>
-        <p>Now you can't undo it, because many passwords add up to the same number. A function that squashes any input into a small, fixed-size output is a <b>hash</b>. <b>Log in as dana without knowing her password.</b></p>
+        <p>A <b>hash</b> is a one-way function that turns any input into a fixed-size output, so you cannot reverse it. <b>Log in as dana without knowing her password.</b></p>
         <h3>The leaked database</h3>
         <table class="db"></table>
         <h3>Try the function</h3>
@@ -137,7 +137,7 @@
       <section id="hash">
         <h1>What's a hash</h1>
         <p>A <b>hash</b> is a one-way function: easy to go from X to Y, very hard to go from Y back to X. It turns any input into a short, fixed-size fingerprint, and the same input always gives the same fingerprint.</p>
-        <p>That's why websites store a hash of your password: they can check it without being able to recover it. "Hard to reverse" means there's no shortcut, so the only attack is guessing inputs, which is why weak passwords still fall (see <a href="#level3">levels 3</a> and <a href="#level4">4</a>).</p>
+        <p>That's why websites store a hash of your password: they can check it without being able to recover it. "Hard to reverse" means there's no shortcut, so the only attack is guessing inputs, which is why weak passwords still get cracked (see <a href="#level3">levels 3</a> and <a href="#level4">4</a>).</p>
         <h3>Step 1: mod throws information away</h3>
         <p><b>mod</b> means divide and keep only the remainder: 27 mod 12 = 3, because 27 = 2 × 12 + 3. Many inputs land on 3, so the output can't tell you which one you started with. A clock does this. What weekday is 100 days from Saturday? 100 mod 7 = 2, so Monday.</p>
         <h3>Step 2: turn words into numbers and squash them</h3>
