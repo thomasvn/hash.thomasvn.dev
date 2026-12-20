@@ -56,12 +56,6 @@ nav h2:not(:first-child)::before {
   white-space: pre;
 }
 
-nav a.active {
-  font-weight: bold;
-  color: #000;
-  text-decoration: none;
-}
-
 h1 {
   font-size: 1.5em;
 }
