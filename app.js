@@ -146,7 +146,7 @@ const crack = (l, f, { salted, win }) => {
     l.table()
     const plural = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? '' : 'es'}`
     q('.attack').textContent =
-      (hits.length ? `Cracked ${hits.join(', ')}!` : 'Matches nobody.') +
+      (hits.length ? `Cracked ${hits.join(', ')}!` : 'No matches found.') +
       `\n${words.length === 1 ? 'That guess' : `Those ${words.length} guesses`} cost ${salted ? `${Object.keys(l.stored).length} users × 1,000 = ` : ''}${plural(cost, 'hash')} (${secs.toFixed(2)}s).` +
       (salted ? ` In level 4 ${words.length === 1 ? 'it' : 'they'} cost ${plural(words.length, 'hash')}.` : '') +
       `\nSo far: ${plural(guesses, 'guess')}, ${plural(hashes, 'hash')}.` +

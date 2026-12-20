@@ -137,9 +137,9 @@ SHA-256         N = 2²⁵⁶ ≈ 10⁷⁷ tries</pre>
           <button>Try it on every account</button>
         </form>
         <p class="unlock" hidden>Out of ideas? Attackers don't guess alone. <button type="button" class="list">Use a leaked list of the 20 most common passwords</button></p>
-        <pre class="attack">Each guess costs one hash, checked against all 4 accounts.</pre>
+        <pre class="attack">Each guess costs one hash to check against all 4 accounts.</pre>
         <div class="win" hidden>
-          <p>You never reversed SHA-256. You guessed what people pick, and one hash of "football" opened bob and carol at once. Dave survived because nobody would guess his passphrase.</p>
+          <p>You never reversed SHA-256. You guessed what people pick, and one hash of "football" opened bob and carol at once. Only dave survived, because nobody would guess his passphrase.</p>
           <p>This is a <b>dictionary attack</b>: instead of searching 2<sup>256</sup> outputs, try the passwords people actually use. Billions of real passwords have leaked from past breaches, so the lists are long and good. And because the same password always gives the same hash, one guess checks every account at once.</p>
           <pre>f(p) = SHA-256(p)        same input → same output
 cost = guesses           one hash, compared with every row
@@ -150,7 +150,7 @@ football → 6382deaf…  =  bob's row  =  carol's row</pre>
 
       <section id="level5">
         <h1>Level 5: Salt and slow</h1>
-        <p>Same users, same passwords. The site now adds each user's own random characters before hashing, and hashes 1,000 times. <b>Crack an account.</b></p>
+        <p>Same users, same passwords. The site now adds a unique salt before hashing, and hashes 1,000 times. <b>Crack an account.</b></p>
         <h3>The leaked database (salt:hash)</h3>
         <table class="db"></table>
         <h3>Try the function (with alice's salt)</h3>
