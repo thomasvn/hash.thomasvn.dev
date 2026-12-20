@@ -64,7 +64,7 @@ const level = (id, users, f, explain = f) => {
 
 // Level 1: shift each letter by one
 const shift = (s) => s.replace(/[a-z]/g, (c) => String.fromCharCode(((num(c) % 26) + 97)))
-level('level1', { alice: 'sunshine', bob: 'dragon', carol: 'monkey', dana: 'pizza' }, shift, (s) => `${s} → ${shift(s)}`)
+level('level1', { alice: 'sunshine', bob: 'dragon', carol: 'monkey', dana: 'cat' }, shift, (s) => `${s} → ${shift(s)}`)
 
 // Level 2: add the letters, mod 100
 const sum = (s) => letters(s).reduce((t, c) => t + num(c), 0) % 100
