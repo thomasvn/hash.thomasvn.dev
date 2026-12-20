@@ -12,6 +12,7 @@
 
 ```bash
 make serve   # then open http://127.0.0.1:8000
+make test    # phone layout check in headless Chrome (or open /tests/layout.html)
 ```
 
 Plain HTML, CSS, and one `app.js`, with no build step or dependencies. SHA-256 comes from the browser's `crypto.subtle`.
