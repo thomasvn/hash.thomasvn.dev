@@ -121,7 +121,48 @@ td:nth-child(2) {
   color: #555;
 }
 
-#home {
-  margin-top: 3em;
-  text-align: center;
+.logo {
+  height: 1em;
+  width: auto;
+  margin-right: 0.3em;
+  vertical-align: -0.12em;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Contents page: tracks as small-caps headings, levels as a numbered list */
+#home h2 {
+  margin: 1.5em 0 0.25em;
+  font-size: 1em;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+#home ol {
+  margin: 0;
+  padding-left: 1.5em;
+}
+
+#home li i {
+  color: #555;
+}
+
+#home li i::before {
+  content: '— ';
+}
+
+.coming {
+  color: #888;
+}
+
+.coming small {
+  font-variant: normal;
+  font-style: italic;
+  font-weight: normal;
+}
+
+#home p.coming {
+  margin-top: 0;
 }

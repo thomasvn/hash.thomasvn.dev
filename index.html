@@ -9,8 +9,8 @@
   </head>
   <body>
     <aside>
-      <h1><a href="#">Hashes</a></h1>
-      <p class="muted">How websites keep your password safe. Break in at each level, then fix it.</p>
+      <h1><a href="#"><img class="logo" src="logo.webp" width="40" height="40" alt="" />Hashes</a></h1>
+      <p class="muted">Explain and explore hashes simply.</p>
       <nav>
         <h2>Play</h2>
         <a href="#level1">1. Disguise</a>
@@ -23,8 +23,23 @@
     </aside>
     <main>
       <section id="home">
-        <img class="logo" src="logo.webp" width="160" height="160" alt="A smiling padlock with a # on it" />
-        <p>Explain and explore hashes simply. It started at a dinner party about <span style="white-space: nowrap">post-quantum</span> cryptography.</p>
+        <!-- Intro: edit freely -->
+        <p>It started at a dinner party, talking about <span class="nowrap">post-quantum</span> cryptography, and I realized how much it's worth getting back to the fundamentals. So here's how hashes work, and why they matter for passwords, cryptography, and blockchain.</p>
+
+        <h2>Passwords</h2>
+        <ol>
+          <li><a href="#level1">Disguise</a> <i>A function you can undo is no lock.</i></li>
+          <li><a href="#level2">Throw away</a> <i>Squash the password, then find a collision.</i></li>
+          <li><a href="#level3">More outputs</a> <i>Too many outputs to collide, so guess instead.</i></li>
+          <li><a href="#level4">Salt and slow</a> <i>Make every guess cost time.</i></li>
+        </ol>
+        <p>Lesson: <a href="#hash">What's a hash</a></p>
+
+        <h2 class="coming">Cryptography <small>coming</small></h2>
+        <p class="coming"><i>Trapdoors like RSA, and what quantum computers break.</i></p>
+
+        <h2 class="coming">Blockchain <small>coming</small></h2>
+        <p class="coming"><i>Proof of work, chains of blocks, and Merkle trees.</i></p>
       </section>
 
       <section id="level1">
