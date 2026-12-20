@@ -10,7 +10,7 @@ const common = ['123456', 'password', '123456789', 'qwerty', '12345678', '111111
 
 // Tabs: show only the section named in the URL
 const show = () => {
-  const id = location.hash.slice(1) || 'level1'
+  const id = location.hash.slice(1) || 'home'
   document.querySelectorAll('main > section').forEach((s) => (s.hidden = s.id !== id))
   document.querySelectorAll('nav a').forEach((a) => a.classList.toggle('active', a.hash === `#${id}`))
   scrollTo(0, 0)

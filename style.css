@@ -127,3 +127,8 @@ td:nth-child(2) {
 .muted {
   color: #555;
 }
+
+#home {
+  margin-top: 3em;
+  text-align: center;
+}
