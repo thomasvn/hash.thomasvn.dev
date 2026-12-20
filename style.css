@@ -22,11 +22,17 @@ aside h1 a {
   text-decoration: none;
 }
 
-.beta {
-  font-size: 0.45em;
+body:not(.home) aside h1 {
+  font-size: 1em;
   font-weight: normal;
-  font-style: italic;
-  vertical-align: super;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body:not(.home) aside p,
+body:not(.home) nav {
+  display: none;
 }
 
 aside p {
@@ -48,12 +54,6 @@ nav h2::after {
 nav h2:not(:first-child)::before {
   content: '\A';
   white-space: pre;
-}
-
-nav a.active {
-  font-weight: bold;
-  color: #000;
-  text-decoration: none;
 }
 
 h1 {
@@ -126,4 +126,50 @@ td:nth-child(2) {
 
 .muted {
   color: #555;
+}
+
+.logo {
+  height: 1em;
+  width: auto;
+  margin-right: 0.3em;
+  vertical-align: -0.12em;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Contents page: tracks as small-caps headings, levels as a numbered list */
+#home h2 {
+  margin: 1.5em 0 0.25em;
+  font-size: 1em;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+#home ol {
+  margin: 0;
+  padding-left: 1.5em;
+}
+
+#home li i {
+  color: #555;
+}
+
+#home li i::before {
+  content: '— ';
+}
+
+.coming {
+  color: #888;
+}
+
+.coming small {
+  font-variant: normal;
+  font-style: italic;
+  font-weight: normal;
+}
+
+#home p.coming {
+  margin-top: 0;
 }

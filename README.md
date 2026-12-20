@@ -1,6 +1,6 @@
 # hash.thomasvn.dev
 
-How websites store passwords, as four levels you break into: a disguise (shift letters), a lossy hash (sum mod 100), more outputs (mixing up to SHA-256), then salt and slow hashing. Each break shows what the next level fixes.
+Explain and explore hashes simply. The site opens on a contents page; the first track is how websites store passwords, as four levels you break into: a disguise (shift letters), a lossy hash (sum mod 100), more outputs (mixing up to SHA-256), then salt and slow hashing. Each break shows what the next level fixes.
 
 ## Running locally
 
