@@ -12,7 +12,7 @@ const common = ['123456', 'password', '123456789', 'qwerty', '12345678', '111111
 const show = () => {
   const id = location.hash.slice(1) || 'home'
   document.querySelectorAll('main > section').forEach((s) => (s.hidden = s.id !== id))
-  // Inner pages get a one-line masthead: Hashes / Passwords / 1. Disguise
+  // Inner pages get a one-line masthead: Hashes / Passwords / 1. Shift letters
   document.body.classList.toggle('home', id === 'home')
   const page = document.querySelector(`nav a[href="#${id}"]`)
   $('crumb').innerHTML = page ? ` / <a href="#">${id.startsWith('level') ? 'Passwords' : 'Learn'}</a> / ${page.textContent}` : ''
@@ -25,44 +25,29 @@ show()
 const level = (id, users, f, explain = f) => {
   const q = (sel) => $(id).querySelector(sel)
   const stored = {}
+  const cracked = new Set()
+  const cell = (u, s) => {
+    s = String(s).length > 24 ? s.slice(0, 24) + '…' : s
+    return cracked.has(u) ? `<s>${s}</s> cracked` : s
+  }
+  const table = () =>
+    (q('.db').innerHTML = '<tr><th>User</th><th>Stored</th></tr>' + Object.entries(stored).map(([u, s]) => `<tr><td>${u}</td><td>${cell(u, s)}</td></tr>`).join(''))
   const draw = async () => {
     for (const u in users) stored[u] = await f(users[u], u)
-    q('.db').innerHTML =
-      '<tr><th>User</th><th>Stored</th></tr>' +
-      Object.entries(stored).map(([u, s]) => `<tr><td>${u}</td><td>${String(s).length > 24 ? s.slice(0, 24) + '…' : s}</td></tr>`).join('')
+    table()
     q('.out').textContent = await explain(q('.try').value)
   }
   q('.try').oninput = async () => (q('.out').textContent = await explain(q('.try').value))
-  q('.login').onclick = async () => {
-    const u = q('.user').value
-    const ok = u in stored && (await f(q('.pass').value, u)) === stored[u]
-    q('.result').textContent = ok ? `Logged in as ${u} ✓` : `Wrong password for ${u}.`
-    // Levels without a guess attack are solved by logging in as the user the login box starts with
-    if (ok && !q('.guess') && u === q('.user').defaultValue) q('.win').hidden = false
-  }
-  // Attacker's shortcut: hash each common password and compare with every stored value
-  if (q('.guess'))
-    q('.guess').onclick = async () => {
-      const start = performance.now()
-      const found = {}
-      let tries = 0
-      for (const u in stored)
-        for (const p of common) {
-          tries++
-          if ((await f(p, u)) === stored[u]) {
-            found[u] = p
-            break
-          }
-          q('.attack').textContent = `Guessing… ${tries} guesses`
-        }
-      const secs = (performance.now() - start) / 1000
-      q('.attack').textContent =
-        Object.keys(stored).map((u) => `${u}: ${found[u] ? `"${found[u]}"` : 'not in the list'}`).join('\n') +
-        `\n\n${tries} guesses in ${secs.toFixed(3)}s = ${Math.round(tries / secs).toLocaleString()} guesses/s`
-      if (id !== 'level3' || $('size').value === 'sha') q('.win').hidden = false
+  if (q('.login'))
+    q('.login').onclick = async () => {
+      const u = q('.user').value
+      const ok = u in stored && (await f(q('.pass').value, u)) === stored[u]
+      q('.result').textContent = ok ? `Logged in as ${u} ✓` : `Wrong password for ${u}.`
+      // Solved by logging in as the user the login box starts with
+      if (ok && u === q('.user').defaultValue) q('.win').hidden = false
     }
   draw()
-  return { stored, draw }
+  return { q, stored, cracked, table, draw }
 }
 
 // Level 1: shift each letter by one
@@ -75,18 +60,19 @@ level('level2', { alice: 'sunshine', bob: 'dragon', carol: 'monkey', dana: 'bad'
   `${letters(s).map((c) => `${c}=${num(c)}`).join(' + ')} = ${total(s)}\n${total(s)} mod 100 = ${total(s) % 100}`)
 
 // Level 3: multiply as you go with a bigger remainder, then SHA-256
-const users = { alice: 'sunshine', bob: 'dragon', carol: 'dragon', dave: 'correct horse battery staple' }
+// New passwords: sunshine and dragon were already decoded in level 1. Bob and carol share one.
+const users = { alice: 'letmein', bob: 'football', carol: 'football', dave: 'velvet otter tax mailbox' }
 const mix = (s, m) => letters(s).reduce((h, c) => (h * 31 + num(c)) % m, 0)
 const hash3 = async (s) => ($('size').value === 'sha' ? sha256(s) : mix(s, +$('size').value))
 const l3 = level('level3', users, hash3)
-$('size').onchange = l3.draw
+$('size').onchange = () => (l3.cracked.clear(), l3.draw())
 const word = (i) => {
   let s = ''
   for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(97 + ((i - 1) % 26)) + s
   return s
 }
 $('search').onclick = () => {
-  const out = $('level3').querySelector('.attack')
+  const out = $('level3').querySelector('.found')
   const m = $('size').value
   if (m === 'sha')
     return (out.textContent =
@@ -94,8 +80,7 @@ $('search').onclick = () => {
   const start = performance.now()
   let i = 0
   while (mix(word(i), +m) !== l3.stored.alice) i++
-  $('level3').querySelector('.pass').value = word(i)
-  out.textContent = `Found "${word(i)}" after ${(i + 1).toLocaleString()} tries in ${((performance.now() - start) / 1000).toFixed(2)}s.\nIt's in the login box: it logs in as alice.`
+  out.textContent = `Found "${word(i)}" after ${(i + 1).toLocaleString()} tries in ${((performance.now() - start) / 1000).toFixed(2)}s.\nIt hashes to the same value as alice's password, so it would log in as her.`
 }
 
 // Level 4: per-user salt, then SHA-256 repeated 1,000 times
@@ -105,4 +90,50 @@ const slow = async (s, u) => {
   for (let i = 0; i < 1000; i++) h = await sha256(h)
   return `${salts[u]}:${h}`
 }
-level('level4', users, slow, async (s) => `"${salts.alice}" + "${s}", hashed 1,000 times → ${(await slow(s, 'alice')).slice(5)}`)
+const l4 = level('level4', users, slow, async (s) => `"${salts.alice}" + "${s}", hashed 1,000 times → ${(await slow(s, 'alice')).slice(5)}`)
+
+// Guess box: hash each guess and check it against every account. Without salt, one hash covers every row;
+// with salt, every user needs their own slow hash (1,000 SHA-256 rounds).
+const time = (secs) =>
+  secs < 120 ? `${Math.round(secs)} seconds` : secs < 7200 ? `${Math.round(secs / 60)} minutes`
+    : secs < 172800 ? `${Math.round(secs / 3600)} hours` : secs < 3.15e7 ? `${Math.round(secs / 86400)} days` : `${Math.round(secs / 3.15e7)} years`
+const crack = (l, f, { salted, win }) => {
+  const { q } = l
+  let guesses = 0, hashes = 0, misses = 0
+  const attempt = async (words) => {
+    q('.attack').textContent = 'Hashing…'
+    const start = performance.now()
+    const hits = []
+    let cost = 0
+    for (const p of words) {
+      const memo = {}
+      for (const u in l.stored) {
+        const key = salted ? u : ''
+        if (!(key in memo)) (memo[key] = await f(p, u)), (cost += salted ? 1000 : 1)
+        if (memo[key] === l.stored[u] && !l.cracked.has(u)) l.cracked.add(u), hits.push(`${u} ("${p}")`)
+      }
+    }
+    const secs = (performance.now() - start) / 1000
+    guesses += words.length
+    hashes += cost
+    misses += hits.length ? 0 : 1
+    l.table()
+    const plural = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? '' : 'es'}`
+    q('.attack').textContent =
+      (hits.length ? `Cracked ${hits.join(', ')}!` : 'Matches nobody.') +
+      `\n${words.length === 1 ? 'That guess' : `Those ${words.length} guesses`} cost ${salted ? `${Object.keys(l.stored).length} users × 1,000 = ` : ''}${plural(cost, 'hash')} (${secs.toFixed(2)}s).` +
+      (salted ? ` In level 3 ${words.length === 1 ? 'it' : 'they'} cost ${plural(words.length, 'hash')}.` : '') +
+      `\nSo far: ${plural(guesses, 'guess')}, ${plural(hashes, 'hash')}.` +
+      `\nAt this speed, the 10 million most common passwords would take ${time((secs / words.length) * 1e7)}.`
+    if (misses >= 3) q('.unlock').hidden = false
+    if (win()) q('.win').hidden = false
+  }
+  q('.guessbox').onsubmit = (e) => {
+    e.preventDefault()
+    const p = q('.guessword').value.trim().toLowerCase()
+    if (p) attempt([p])
+  }
+  q('.list').onclick = () => attempt(common)
+}
+crack(l3, hash3, { salted: false, win: () => $('size').value === 'sha' && l3.cracked.size >= 3 })
+crack(l4, slow, { salted: true, win: () => l4.cracked.size >= 1 })

@@ -13,8 +13,8 @@
       <p class="muted">Explain and explore hashes simply.</p>
       <nav>
         <h2>Play</h2>
-        <a href="#level1">1. Disguise</a>
-        <a href="#level2">2. Throw away</a>
+        <a href="#level1">1. Shift letters</a>
+        <a href="#level2">2. Remainder (mod 100)</a>
         <a href="#level3">3. More outputs</a>
         <a href="#level4">4. Salt and slow</a>
         <h2>Learn</h2>
@@ -28,10 +28,10 @@
 
         <h2>Passwords</h2>
         <ol>
-          <li><a href="#level1">Disguise</a> <i>A function you can undo is not a lock.</i></li>
-          <li><a href="#level2">Throw away</a> <i>Squash the password, then find a collision.</i></li>
-          <li><a href="#level3">More outputs</a> <i>Too many outputs to find a collision, so guess instead.</i></li>
-          <li><a href="#level4">Salt and slow</a> <i>Make every guess cost time.</i></li>
+          <li><a href="#level1">Shift letters</a> <i>Log in as dana.</i></li>
+          <li><a href="#level2">Remainder (mod 100)</a> <i>Her password is gone. Get in anyway.</i></li>
+          <li><a href="#level3">More outputs</a> <i>No shortcut this time. Crack as many as you can.</i></li>
+          <li><a href="#level4">Salt and slow</a> <i>Same people, a smarter site.</i></li>
         </ol>
         <p>Learn: <a href="#hash">What's a hash</a></p>
 
@@ -43,9 +43,8 @@
       </section>
 
       <section id="level1">
-        <h1>Level 1: Disguise</h1>
-        <p>A website has to check your password without keeping it. The idea: store <b>f(password)</b>, the output of a function, instead of the password. At login, run the function again and compare.</p>
-        <p>This site's function shifts each letter by one: a → b, b → c, … z → a. Its database just leaked. <b>Log in as dana.</b></p>
+        <h1>Level 1: Shift letters</h1>
+        <p>This site scrambles passwords before saving them, and its database just leaked. <b>Log in as dana.</b></p>
         <h3>The leaked database</h3>
         <table class="db"></table>
         <h3>Try the function</h3>
@@ -58,13 +57,12 @@
           <button class="login">Log in</button>
         </div>
         <pre class="result"></pre>
-        <p class="win" hidden>You undid the function by shifting back. Any function you can undo is a disguise, not a lock. Next, a function that throws information away. <a href="#level2">Level 2 →</a></p>
+        <p class="win" hidden>You shifted each letter back one: dbu → cat. A function you can undo like this is an <b>encoding</b>, not a hash: the stored value is just the password in disguise. Next, a function that throws information away. <a href="#level2">Level 2 →</a></p>
       </section>
 
       <section id="level2">
-        <h1>Level 2: Throw information away</h1>
-        <p>This site turns letters into numbers (a = 1 … z = 26), adds them up, and keeps only the remainder after dividing by 100. That's <b>mod 100</b>: 109 mod 100 = 9.</p>
-        <p>A <b>hash</b> is a one-way function that turns any input into a fixed-size output, so you cannot reverse it. <b>Log in as dana without knowing her password.</b></p>
+        <h1>Level 2: Remainder (mod 100)</h1>
+        <p>This site turns letters into numbers (a = 1 … z = 26), adds them up, and keeps only the remainder after dividing by 100. That's <b>mod 100</b>: 109 mod 100 = 9. <b>Log in as dana.</b></p>
         <h3>The leaked database</h3>
         <table class="db"></table>
         <h3>Try the function</h3>
@@ -77,13 +75,12 @@
           <button class="login">Log in</button>
         </div>
         <pre class="result"></pre>
-        <p class="win" hidden>You got in with a different password. Two inputs with the same output are a <b>collision</b>, and with only 100 possible outputs they're everywhere. Next: far more outputs. <a href="#level3">Level 3 →</a></p>
+        <p class="win" hidden>Her password was "bad", which adds up to 7, and what you typed adds up to 7 too: a <b>collision</b>. A function that squashes any input into a few fixed-size outputs is a <b>hash</b>, a <b>one-way function</b>: you can't get her password back, but you never needed it. Next: far more outputs. <a href="#level3">Level 3 →</a></p>
       </section>
 
       <section id="level3">
         <h1>Level 3: More outputs</h1>
-        <p>Two fixes. Multiply as you go, so letter order matters: h = h × 31 + letter. And keep a much bigger remainder, so there are more possible outputs. <b>SHA-256</b> is the real version: the same kind of mixing repeated over 64 rounds, with 2<sup>256</sup> possible outputs.</p>
-        <p>Search for a collision with alice's password at each size. Then switch to SHA-256 and try another way in.</p>
+        <p>Same kind of leak, stronger hash. Try a collision search at each size, then switch to SHA-256 and <b>get into as many accounts as you can.</b></p>
         <label>Hash
           <select id="size">
             <option value="100">mod 100</option>
@@ -97,41 +94,35 @@
         <h3>Try the function</h3>
         <label>Input <input class="try" value="hello" /></label>
         <pre class="out"></pre>
+        <h3>Search for a collision with alice</h3>
+        <div class="buttons"><button id="search">Search</button></div>
+        <pre class="found">Pick a size, then search.</pre>
         <h3>Break in</h3>
-        <div class="buttons">
-          <button id="search">Search for a collision with alice</button>
-          <button class="guess">Guess the 20 most common passwords</button>
-        </div>
-        <pre class="attack">Pick an attack.</pre>
-        <div class="row inputs">
-          <label>User <input class="user" value="alice" /></label>
-          <label>Password <input class="pass" /></label>
-          <button class="login">Log in</button>
-        </div>
-        <pre class="result"></pre>
-        <p class="win" hidden>You didn't need a collision. People pick common passwords, and a hash always gives the same output for the same input, so a list of 20 guesses cracked alice, bob, and carol. Bob and carol's identical hashes also gave away that they share a password. Dave's long passphrase survived. <a href="#level4">Level 4 →</a></p>
+        <form class="row guessbox">
+          <label>Guess <input class="guessword" autocapitalize="off" autocomplete="off" spellcheck="false" /></label>
+          <button>Try it on every account</button>
+        </form>
+        <p class="unlock" hidden>Out of ideas? Attackers don't guess alone. <button type="button" class="list">Use a leaked list of the 20 most common passwords</button></p>
+        <pre class="attack">Each guess costs one hash, checked against all 4 accounts.</pre>
+        <p class="win" hidden>You never reversed SHA-256: it mixes the letters (like h = h × 31 + letter) over 64 rounds into 2<sup>256</sup> possible outputs, so a collision search can't finish. You guessed instead, because people pick the same few passwords, and one hash of "football" opened two accounts: identical passwords give identical hashes. This is a <b>dictionary attack</b>. Dave survived because nobody would guess his passphrase. Next: make every guess cost more. <a href="#level4">Level 4 →</a></p>
       </section>
 
       <section id="level4">
         <h1>Level 4: Salt and slow</h1>
-        <p>Two last fixes. <b>Salt</b>: add random characters for each user before hashing, so the same password gives different hashes and every user has to be cracked separately. <b>Slow</b>: hash again and again, so each guess costs time. Real sites use bcrypt or Argon2, which repeat the work 100,000 times or more. This demo repeats SHA-256 1,000 times.</p>
+        <p>Same users, same passwords. The site now adds each user's own random characters before hashing, and hashes 1,000 times. <b>Crack an account.</b></p>
         <h3>The leaked database (salt:hash)</h3>
         <table class="db"></table>
         <h3>Try the function (with alice's salt)</h3>
         <label>Input <input class="try" value="hello" /></label>
         <pre class="out"></pre>
         <h3>Break in</h3>
-        <div class="buttons">
-          <button class="guess">Guess the 20 most common passwords</button>
-        </div>
-        <pre class="attack">Compare the guesses per second with level 3.</pre>
-        <div class="row inputs">
-          <label>User <input class="user" value="alice" /></label>
-          <label>Password <input class="pass" /></label>
-          <button class="login">Log in</button>
-        </div>
-        <pre class="result"></pre>
-        <p class="win" hidden>Each guess now costs 1,000 hashes and only tests one user. Real sites do 100× more, so a stolen database costs an attacker years per long password instead of seconds. Weak passwords still fall, because they're the first guesses. Your part is a long passphrase like dave's.</p>
+        <form class="row guessbox">
+          <label>Guess <input class="guessword" autocapitalize="off" autocomplete="off" spellcheck="false" /></label>
+          <button>Try it on every account</button>
+        </form>
+        <p class="unlock" hidden>Out of ideas? Attackers don't guess alone. <button type="button" class="list">Use a leaked list of the 20 most common passwords</button></p>
+        <pre class="attack">Waiting for a guess.</pre>
+        <p class="win" hidden>Same guess, but now it costs a slow hash for every user. The per-user <b>salt</b> stopped one guess from checking every account at once, and hashing 1,000 times made each guess expensive. Real sites use bcrypt or Argon2, which go about 100× further. Weak passwords still get cracked, just later. Your part: a long passphrase nobody would guess, or a password manager.</p>
       </section>
 
       <section id="hash">

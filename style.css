@@ -74,7 +74,7 @@ select {
 pre {
   margin: 0.5em 0 0.5em 2em;
   white-space: pre-wrap;
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 input,
