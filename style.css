@@ -119,7 +119,7 @@ td:nth-child(2) {
   border-left: 3px double #000;
 }
 
-.win::before {
+.win p:first-child::before {
   content: 'Solved. ';
   font-weight: bold;
 }

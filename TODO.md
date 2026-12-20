@@ -20,6 +20,8 @@
 - [x] **Coherence replies (PR #2)**: applied the agreed fixes ("Learn:", "hash is a one-way function…" on level 2, "get cracked", "blockchains", no comma in the cryptography line).
 - [x] **Inviting README**: centered logo, a prominent link to hash.thomasvn.dev, a short playful intro, a screenshot (`docs/screenshot.png`), and trimmed dev and deploy notes.
 - [x] **Level names**: level 1 is "Shift letters" and level 2 is "Remainder (mod 100)".
+- [x] **Five levels, one aha each**: Shift letters (can be undone), Remainder (mod 100) (many inputs share an output), Bigger outputs (collision search grows hopeless), Guess common passwords (dictionary attack; identical passwords fall together), Salt and slow (each user and each guess costs more).
+- [x] **Teach after play**: every win text adds a short roots-of-cryptography paragraph (Caesar cipher, pigeonhole principle, brute force, dictionary attack, salting and key stretching) and a small monospace math block.
 
 ## Later
 
@@ -45,4 +47,4 @@
 4. **Show the payoff**: scroll to the win text (below the fold on phones); make wrong answers teach ("dbu → ecv"); accept capitals; fix L3's stale "logs in as alice" text and L2's "different password" message when the player types "bad".
 5. **Rebuild Learn** in level order with the definition last, and fix its errors: 2^256 ≈ 10^77 is fewer than ~10^80 atoms, where mod loses information, and the Luhn comparison.
 
-Open decisions: split L3? In L2, drop mod or make it actually wrap?
+Decided: L3 split into Bigger outputs and Guess common passwords. Open: how players discover mod in L2 (design threads brainstorming; L2's win text and math work for any N).
