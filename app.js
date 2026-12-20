@@ -42,7 +42,7 @@ const level = (id, users, f, explain = f) => {
   if (q('.login'))
     q('.login').onclick = async () => {
       const u = q('.user').value
-      const ok = u in stored && (await f(q('.pass').value, u)) === stored[u]
+      const ok = u in stored && letters(q('.pass').value).length > 0 && (await f(q('.pass').value, u)) === stored[u]
       q('.result').textContent = ok ? `Logged in as ${u} ✓` : `Wrong password for ${u}.`
       // Solved by logging in as the user the login box starts with
       if (ok && u === q('.user').defaultValue) q('.win').hidden = false
@@ -55,10 +55,30 @@ const level = (id, users, f, explain = f) => {
 const shift = (s) => s.replace(/[a-z]/g, (c) => String.fromCharCode(((num(c) % 26) + 97)))
 level('level1', { alice: 'sunshine', bob: 'dragon', carol: 'monkey', dana: 'cat' }, shift, (s) => `${s} → ${shift(s)}`)
 
-// Level 2: add the letters, mod 100
+// Level 2: add the letters, keep the last digit (mod 10). Alice and bob collide in plain sight: 109 and 59.
 const total = (s) => letters(s).reduce((t, c) => t + num(c), 0)
-level('level2', { alice: 'sunshine', bob: 'dragon', carol: 'monkey', dana: 'bad' }, (s) => total(s) % 100, (s) =>
-  `${letters(s).map((c) => `${c}=${num(c)}`).join(' + ')} = ${total(s)}\n${total(s)} mod 100 = ${total(s) % 100}`)
+const users2 = { alice: 'sunshine', bob: 'dragon', carol: 'monkey', dana: 'bag' }
+level('level2', users2, (s) => total(s) % 10, (s) =>
+  `${letters(s).map((c) => `${c}=${num(c)}`).join(' + ')} = ${total(s)}\nlast digit: ${total(s) % 10}`)
+
+// The dial: ticks 0–9, a notch per stored value, and a hand that turns 36° per letter point as you type the password, keeping whole laps
+const pt = (v, r) => [150 + r * Math.sin(v * Math.PI / 5), 95 - r * Math.cos(v * Math.PI / 5)]
+const line = ([x1, y1], [x2, y2], w = 1) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="${w}"/>`
+const notches = {}
+for (const [u, p] of Object.entries(users2)) (notches[total(p) % 10] ||= []).push(u)
+let svg = '<circle cx="150" cy="95" r="62" fill="none" stroke="#000"/>'
+for (let v = 0; v < 10; v++) {
+  const [x, y] = pt(v, 47)
+  svg += line(pt(v, 62), pt(v, 56)) + `<text x="${x}" y="${y + 5}" text-anchor="middle">${v}</text>`
+  if (!notches[v]) continue
+  const [lx, ly] = pt(v, 80)
+  svg += line(pt(v, 62), pt(v, 70), 3) +
+    `<text x="${lx}" y="${ly + 5}" text-anchor="${lx < 140 ? 'end' : lx > 160 ? 'start' : 'middle'}" font-style="italic">${notches[v].join(', ')}</text>`
+}
+const dial = $('level2').querySelector('.dial')
+dial.innerHTML = svg + line([150, 95], [150, 60], 2).replace('<line', '<line class="hand"')
+const turn = (s) => (dial.querySelector('.hand').style.transform = `rotate(${total(s) * 36}deg)`)
+$('level2').querySelector('.pass').oninput = (e) => turn(e.target.value)
 
 // Level 3: multiply as you go with a bigger remainder, then SHA-256 (collision search only)
 // New passwords: sunshine and dragon were already decoded in level 1. Bob and carol share one.
