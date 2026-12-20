@@ -18,6 +18,7 @@
 - [x] **One-way first**: "What's a hash" opens with the one-way idea (easy X → Y, very hard Y → X), why sites store password hashes, and that the only attack is guessing.
 - [x] **Coherence**: connected; its GitHub app reviews every PR.
 - [x] **Coherence replies (PR #2)**: applied the agreed fixes ("Learn:", "hash is a one-way function…" on level 2, "get cracked", "blockchains", no comma in the cryptography line). Open: less abstract titles for "Disguise" and "Throw away" (the user wants level 2's to say it's about mod).
+- [x] **Inviting README**: centered logo, a prominent link to hash.thomasvn.dev, a short playful intro, a screenshot (`docs/screenshot.png`), and trimmed dev and deploy notes.
 
 ## Later
 
