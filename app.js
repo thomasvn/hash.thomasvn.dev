@@ -13,6 +13,10 @@ const show = () => {
   const id = location.hash.slice(1) || 'home'
   document.querySelectorAll('main > section').forEach((s) => (s.hidden = s.id !== id))
   document.querySelectorAll('nav a').forEach((a) => a.classList.toggle('active', a.hash === `#${id}`))
+  // Inner pages get a one-line masthead: Hashes / Passwords / 1. Disguise
+  document.body.classList.toggle('home', id === 'home')
+  const page = document.querySelector(`nav a[href="#${id}"]`)
+  $('crumb').innerHTML = page ? ` / <a href="#">${id.startsWith('level') ? 'Passwords' : 'Learn'}</a> / ${page.textContent}` : ''
   scrollTo(0, 0)
 }
 addEventListener('hashchange', show)
@@ -68,7 +72,7 @@ level('level1', { alice: 'sunshine', bob: 'dragon', carol: 'monkey', dana: 'cat'
 
 // Level 2: add the letters, mod 100
 const sum = (s) => letters(s).reduce((t, c) => t + num(c), 0) % 100
-level('level2', { alice: 'sunshine', bob: 'dragon', carol: 'monkey', dana: 'pizza' }, sum, (s) => {
+level('level2', { alice: 'sunshine', bob: 'dragon', carol: 'monkey', dana: 'bad' }, sum, (s) => {
   const t = letters(s).reduce((t, c) => t + num(c), 0)
   return `${letters(s).map((c) => `${c}=${num(c)}`).join(' + ')} = ${t}\n${t} mod 100 = ${t % 100}`
 })

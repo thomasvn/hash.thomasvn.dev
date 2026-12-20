@@ -22,6 +22,19 @@ aside h1 a {
   text-decoration: none;
 }
 
+body:not(.home) aside h1 {
+  font-size: 1em;
+  font-weight: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body:not(.home) aside p,
+body:not(.home) nav {
+  display: none;
+}
+
 aside p {
   margin: 0.25em 0 0.5em;
   font-style: italic;

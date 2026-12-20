@@ -13,6 +13,9 @@
   - Either way: shrink the inner-page masthead to one line (e.g. "Hashes / Passwords / 1. Disguise"). Pick the logo after the layout; a small flat or line mark fits better than the glossy render.
 - [x] **Shorter intro**: the landing text is "Explain and explore hashes simply. It started at a dinner party about post-quantum cryptography."
 - [x] **No beta tag**: removed the "beta" label next to the title.
+- [x] **One-line masthead**: level and lesson pages show one line, "Hashes / Passwords / 1. Disguise"; the landing page keeps the full header.
+- [x] **Easier level 2**: dana's password is "bad" (2 + 1 + 4 = 7), so one letter, "g", collides.
+- [ ] **Coherence**: hook the repo up to Coherence like the user's other repos.
 
 ## Later
 
