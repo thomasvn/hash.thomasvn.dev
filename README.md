@@ -12,4 +12,4 @@ Open http://127.0.0.1:8000. Double-clicking `index.html` won't work: browsers bl
 
 ## Deploying
 
-Static site, no build step, no dependencies. SHA-256 comes from the browser's built-in `crypto.subtle`.
+Static site, no build step, no dependencies. SHA-256 comes from the browser's built-in `crypto.subtle`. Netlify serves the repo root (`netlify.toml`) at https://hash.thomasvn.dev, and pushes to `main` deploy.
