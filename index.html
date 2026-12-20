@@ -136,7 +136,8 @@
 
       <section id="hash">
         <h1>What's a hash</h1>
-        <p>A <b>hash</b> turns any input into a short, fixed-size fingerprint. The same input always gives the same fingerprint, and you can't work backward.</p>
+        <p>A <b>hash</b> is a one-way function: easy to go from X to Y, very hard to go from Y back to X. It turns any input into a short, fixed-size fingerprint, and the same input always gives the same fingerprint.</p>
+        <p>That's why websites store a hash of your password: they can check it without being able to recover it. "Hard to reverse" means there's no shortcut, so the only attack is guessing inputs, which is why weak passwords still fall (see <a href="#level3">levels 3</a> and <a href="#level4">4</a>).</p>
         <h3>Step 1: mod throws information away</h3>
         <p><b>mod</b> means divide and keep only the remainder: 27 mod 12 = 3, because 27 = 2 × 12 + 3. Many inputs land on 3, so the output can't tell you which one you started with. A clock does this. What weekday is 100 days from Saturday? 100 mod 7 = 2, so Monday.</p>
         <h3>Step 2: turn words into numbers and squash them</h3>

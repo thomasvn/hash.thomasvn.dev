@@ -15,6 +15,7 @@
 - [x] **No beta tag**: removed the "beta" label next to the title.
 - [x] **One-line masthead**: level and lesson pages show one line, "Hashes / Passwords / 1. Disguise"; the landing page keeps the full header.
 - [x] **Easier level 2**: dana's password is "bad" (2 + 1 + 4 = 7), so one letter, "g", collides.
+- [x] **One-way first**: "What's a hash" opens with the one-way idea (easy X → Y, very hard Y → X), why sites store password hashes, and that the only attack is guessing.
 - [ ] **Coherence**: hook the repo up to Coherence like the user's other repos.
 
 ## Later
