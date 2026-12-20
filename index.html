@@ -11,15 +11,6 @@
     <aside>
       <h1><a href="#"><img class="logo" src="logo.webp" width="40" height="40" alt="" />Hashes</a><span id="crumb"></span></h1>
       <p class="muted">Explain and explore hashes simply.</p>
-      <nav>
-        <h2>Play</h2>
-        <a href="#level1">1. Disguise</a>
-        <a href="#level2">2. Throw away</a>
-        <a href="#level3">3. More outputs</a>
-        <a href="#level4">4. Salt and slow</a>
-        <h2>Learn</h2>
-        <a href="#hash">What's a hash</a>
-      </nav>
     </aside>
     <main>
       <section id="home">
@@ -28,62 +19,82 @@
 
         <h2>Passwords</h2>
         <ol>
-          <li><a href="#level1">Disguise</a> <i>A function you can undo is not a lock.</i></li>
-          <li><a href="#level2">Throw away</a> <i>Squash the password, then find a collision.</i></li>
-          <li><a href="#level3">More outputs</a> <i>Too many outputs to find a collision, so guess instead.</i></li>
-          <li><a href="#level4">Salt and slow</a> <i>Make every guess cost time.</i></li>
+          <li><a href="#level1">Shift letters</a> <i>Log in as dana.</i></li>
+          <li><a href="#level2">Last digit (mod 10)</a> <i>Her password is gone. Get in anyway.</i></li>
+          <li><a href="#level3">Bigger outputs</a> <i>Find a collision as the outputs grow.</i></li>
+          <li><a href="#level4">Guess common passwords</a> <i>No shortcut this time. Crack as many as you can.</i></li>
+          <li><a href="#level5">Salt and slow</a> <i>Same people, a smarter site.</i></li>
         </ol>
-        <p>Lesson: <a href="#hash">What's a hash</a></p>
+        <p>Learn: <a href="#hash">What's a hash</a></p>
 
         <h2 class="coming">Cryptography <small>coming soon</small></h2>
-        <p class="coming"><i>Trapdoors like RSA, and what quantum computers break.</i></p>
+        <p class="coming"><i>Trapdoors like RSA and what quantum computers break.</i></p>
 
         <h2 class="coming">Blockchain <small>coming soon</small></h2>
-        <p class="coming"><i>Proof of work, chains of blocks, and Merkle trees.</i></p>
+        <p class="coming"><i>Proof of work, blockchains, and Merkle trees.</i></p>
       </section>
 
       <section id="level1">
-        <h1>Level 1: Disguise</h1>
-        <p>A website has to check your password without keeping it. The idea: store <b>f(password)</b>, the output of a function, instead of the password. At login, run the function again and compare.</p>
-        <p>This site's function shifts each letter by one: a → b, b → c, … z → a. Its database just leaked. <b>Log in as dana.</b></p>
+        <h1>Level 1: Shift letters</h1>
+        <p>This site scrambles passwords before saving them, and its database just leaked. <b>Log in as dana.</b></p>
         <h3>The leaked database</h3>
         <table class="db"></table>
         <h3>Try the function</h3>
         <label>Input <input class="try" value="hello" /></label>
         <pre class="out"></pre>
         <h3>Break in</h3>
-        <div class="row inputs">
+        <div class="row">
           <label>User <input class="user" value="dana" /></label>
           <label>Password <input class="pass" /></label>
           <button class="login">Log in</button>
         </div>
         <pre class="result"></pre>
-        <p class="win" hidden>You undid the function by shifting back. Any function you can undo is a disguise, not a lock. Next, a function that throws information away. <a href="#level2">Level 2 →</a></p>
+        <div class="win" hidden>
+          <p>You shifted each letter back one: dbu → cat. A scramble you can undo is an <b>encoding</b>, not a hash: the stored value is just the password in disguise.</p>
+          <p>This is the <b>Caesar cipher</b>, which Julius Caesar used with a shift of three. There are only 26 possible shifts, so anyone can try them all, and once you know the shift you can undo everything. Hiding a password needs a function nobody can run backward.</p>
+          <pre>letters as numbers: a = 0, b = 1, … z = 25
+f(x)   = (x + 1) mod 26      c a t → d b u
+f⁻¹(y) = (y − 1) mod 26      d b u → c a t
+one-to-one: every output comes from exactly one input,
+so every output can be undone.</pre>
+          <p><a href="#level2">Level 2 →</a></p>
+        </div>
       </section>
 
       <section id="level2">
-        <h1>Level 2: Throw information away</h1>
-        <p>This site turns letters into numbers (a = 1 … z = 26), adds them up, and keeps only the remainder after dividing by 100. That's <b>mod 100</b>: 109 mod 100 = 9.</p>
-        <p>Now you can't undo it, because many passwords add up to the same number. A function that squashes any input into a small, fixed-size output is a <b>hash</b>. <b>Log in as dana without knowing her password.</b></p>
+        <h1>Level 2: Last digit (mod 10)</h1>
+        <p>This site turns letters into numbers (a = 1 … z = 26), adds them up, and keeps only the last digit. <b>Log in as dana.</b></p>
         <h3>The leaked database</h3>
         <table class="db"></table>
         <h3>Try the function</h3>
         <label>Input <input class="try" value="hello" /></label>
         <pre class="out"></pre>
         <h3>Break in</h3>
-        <div class="row inputs">
+        <div class="row">
           <label>User <input class="user" value="dana" /></label>
           <label>Password <input class="pass" /></label>
           <button class="login">Log in</button>
         </div>
+        <svg class="dial" viewBox="0 0 300 190"></svg>
         <pre class="result"></pre>
-        <p class="win" hidden>You got in with a different password. Two inputs with the same output are a <b>collision</b>, and with only 100 possible outputs they're everywhere. Next: far more outputs. <a href="#level3">Level 3 →</a></p>
+        <div class="win" hidden>
+          <p>What you typed lands on the same output as her password: a <b>collision</b>, so you got in without her password. A function that squashes any input into a few fixed outputs is a <b>hash</b>, a <b>one-way function</b>.</p>
+          <p>Keeping the last digit is <b>mod 10</b>: divide by 10 and keep the remainder, so the dial wraps from 9 back to 0. Every letter is worth at least 1, so dana's 0 only comes from wrapping.</p>
+          <p>This is the <b>pigeonhole principle</b>: put N + 1 pigeons in N holes and two must share. Every hash squashes endless inputs into a fixed number of outputs, so collisions always exist. A good hash can't avoid them; it can only make them impossible to find.</p>
+          <pre>f(w) = (sum of letters) mod N      a = 1 … z = 26, here N = 10
+bag      → 2 + 1 + 7 = 10     10 mod 10 = 0    dana
+j        → 10                 10 mod 10 = 0    you
+sunshine → 109               109 mod 10 = 9    alice
+dragon   → 59                 59 mod 10 = 9    bob
+many-to-one: endless inputs, only N outputs (0 … N − 1),
+so some inputs must share an output.</pre>
+          <p><a href="#level3">Level 3 →</a></p>
+        </div>
       </section>
 
       <section id="level3">
-        <h1>Level 3: More outputs</h1>
-        <p>Two fixes. Multiply as you go, so letter order matters: h = h × 31 + letter. And keep a much bigger remainder, so there are more possible outputs. <b>SHA-256</b> is the real version: the same kind of mixing repeated over 64 rounds, with 2<sup>256</sup> possible outputs.</p>
-        <p>Search for a collision with alice's password at each size. Then switch to SHA-256 and try another way in.</p>
+        <h1>Level 3: Bigger outputs</h1>
+        <p>Same kind of leak, stronger hash, with as many outputs as you pick. <b>Find a collision with alice at each size.</b></p>
         <label>Hash
           <select id="size">
             <option value="100">mod 100</option>
@@ -97,47 +108,74 @@
         <h3>Try the function</h3>
         <label>Input <input class="try" value="hello" /></label>
         <pre class="out"></pre>
-        <h3>Break in</h3>
-        <div class="buttons">
-          <button id="search">Search for a collision with alice</button>
-          <button class="guess">Guess the 20 most common passwords</button>
+        <h3>Search for a collision with alice</h3>
+        <div class="row"><button id="search">Search</button></div>
+        <pre class="found">Pick a size, then search.</pre>
+        <div class="win" hidden>
+          <p>Each step up multiplied the tries, and SHA-256's search will never finish. With enough outputs, hunting for a collision is hopeless.</p>
+          <p>Trying inputs until one fits is <b>brute force</b>. Every extra digit of output multiplies the work, so real hashes like SHA-256 mix the input over 64 rounds into 2²⁵⁶ possible outputs. At a billion tries a second, one hit would take about 10⁶⁰ years.</p>
+          <pre>h = (h × 31 + letter) mod N
+N outputs, a dial with N ticks → about N tries to hit one notch
+mod 100         ≈ 100 tries
+mod 1,000,000   ≈ 1,000,000 tries
+SHA-256         N = 2²⁵⁶ ≈ 10⁷⁷ tries</pre>
+          <p><a href="#level4">Level 4 →</a></p>
         </div>
-        <pre class="attack">Pick an attack.</pre>
-        <div class="row inputs">
-          <label>User <input class="user" value="alice" /></label>
-          <label>Password <input class="pass" /></label>
-          <button class="login">Log in</button>
-        </div>
-        <pre class="result"></pre>
-        <p class="win" hidden>You didn't need a collision. People pick common passwords, and a hash always gives the same output for the same input, so a list of 20 guesses cracked alice, bob, and carol. Bob and carol's identical hashes also gave away that they share a password. Dave's long passphrase survived. <a href="#level4">Level 4 →</a></p>
       </section>
 
       <section id="level4">
-        <h1>Level 4: Salt and slow</h1>
-        <p>Two last fixes. <b>Salt</b>: add random characters for each user before hashing, so the same password gives different hashes and every user has to be cracked separately. <b>Slow</b>: hash again and again, so each guess costs time. Real sites use bcrypt or Argon2, which repeat the work 100,000 times or more. This demo repeats SHA-256 1,000 times.</p>
+        <h1>Level 4: Guess common passwords</h1>
+        <p>This site uses SHA-256, so there's no shortcut. <b>Get into as many accounts as you can.</b></p>
+        <h3>The leaked database</h3>
+        <table class="db"></table>
+        <h3>Try the function</h3>
+        <label>Input <input class="try" value="hello" /></label>
+        <pre class="out"></pre>
+        <h3>Break in</h3>
+        <form class="row guessbox">
+          <label>Guess <input class="guessword" autocapitalize="off" autocomplete="off" spellcheck="false" /></label>
+          <button>Try it on every account</button>
+        </form>
+        <p class="unlock" hidden>Out of ideas? Attackers don't guess alone. <button type="button" class="list">Use a leaked list of the 20 most common passwords</button></p>
+        <pre class="attack">Each guess costs one hash to check against all 4 accounts.</pre>
+        <div class="win" hidden>
+          <p>You never reversed SHA-256. You guessed what people pick, and one hash of "football" opened bob and carol at once. Only dave survived, because nobody would guess his passphrase.</p>
+          <p>This is a <b>dictionary attack</b>: instead of searching 2²⁵⁶ outputs, try the passwords people actually use. Billions of real passwords have leaked from past breaches, so the lists are long and good. And because the same password always gives the same hash, one guess checks every account at once.</p>
+          <pre>f(p) = SHA-256(p)        same input → same output
+cost = guesses           one hash, compared with every row
+football → 6382deaf…  =  bob's row  =  carol's row</pre>
+          <p><a href="#level5">Level 5 →</a></p>
+        </div>
+      </section>
+
+      <section id="level5">
+        <h1>Level 5: Salt and slow</h1>
+        <p>Same users, same passwords. The site now adds a unique salt before hashing, and hashes 1,000 times. <b>Crack an account.</b></p>
         <h3>The leaked database (salt:hash)</h3>
         <table class="db"></table>
         <h3>Try the function (with alice's salt)</h3>
         <label>Input <input class="try" value="hello" /></label>
         <pre class="out"></pre>
         <h3>Break in</h3>
-        <div class="buttons">
-          <button class="guess">Guess the 20 most common passwords</button>
+        <form class="row guessbox">
+          <label>Guess <input class="guessword" autocapitalize="off" autocomplete="off" spellcheck="false" /></label>
+          <button>Try it on every account</button>
+        </form>
+        <p class="unlock" hidden>Out of ideas? Attackers don't guess alone. <button type="button" class="list">Use a leaked list of the 20 most common passwords</button></p>
+        <pre class="attack">Waiting for a guess.</pre>
+        <div class="win" hidden>
+          <p>Same guess, but now it costs a slow hash for every user. Weak passwords still get cracked, just later. Your part: a long passphrase nobody would guess, or a password manager.</p>
+          <p>Adding random characters per user is <b>salting</b>: equal passwords get different hashes, so one guess no longer checks everyone. Hashing over and over is <b>key stretching</b>; bcrypt, scrypt, and Argon2 do it on purpose, about 100× harder than this demo, so every guess costs real time.</p>
+          <pre>f(p, u) = SHA-256 applied 1,000 times to (salt_u + p)
+cost    = guesses × users × 1,000
+10,000,000 × 4 × 1,000 = 4 × 10¹⁰ hashes</pre>
         </div>
-        <pre class="attack">Compare the guesses per second with level 3.</pre>
-        <div class="row inputs">
-          <label>User <input class="user" value="alice" /></label>
-          <label>Password <input class="pass" /></label>
-          <button class="login">Log in</button>
-        </div>
-        <pre class="result"></pre>
-        <p class="win" hidden>Each guess now costs 1,000 hashes and only tests one user. Real sites do 100× more, so a stolen database costs an attacker years per long password instead of seconds. Weak passwords still fall, because they're the first guesses. Your part is a long passphrase like dave's.</p>
       </section>
 
       <section id="hash">
         <h1>What's a hash</h1>
         <p>A <b>hash</b> is a one-way function: easy to go from X to Y, very hard to go from Y back to X. It turns any input into a short, fixed-size fingerprint, and the same input always gives the same fingerprint.</p>
-        <p>That's why websites store a hash of your password: they can check it without being able to recover it. "Hard to reverse" means there's no shortcut, so the only attack is guessing inputs, which is why weak passwords still fall (see <a href="#level3">levels 3</a> and <a href="#level4">4</a>).</p>
+        <p>That's why websites store a hash of your password: they can check it without being able to recover it. "Hard to reverse" means there's no shortcut, so the only attack is guessing inputs, which is why weak passwords still get cracked (see levels <a href="#level4">4</a> and <a href="#level5">5</a>).</p>
         <h3>Step 1: mod throws information away</h3>
         <p><b>mod</b> means divide and keep only the remainder: 27 mod 12 = 3, because 27 = 2 × 12 + 3. Many inputs land on 3, so the output can't tell you which one you started with. A clock does this. What weekday is 100 days from Saturday? 100 mod 7 = 2, so Monday.</p>
         <h3>Step 2: turn words into numbers and squash them</h3>
@@ -149,7 +187,7 @@ act → 1 + 3 + 20 = 24   collision!</pre>
         <pre>h = (h × 31 + letter) mod 100
 cat: 3 → 94 → 34
 act: 1 → 34 → 74</pre>
-        <p>Each letter's effect now depends on everything before it. SHA-256 follows the same recipe with 64 rounds of mixing and 2<sup>256</sup> possible outputs, more than the number of atoms in the observable universe.</p>
+        <p>Each letter's effect now depends on everything before it. SHA-256 follows the same recipe with 64 rounds of mixing and 2²⁵⁶ possible outputs, more than the number of atoms in the observable universe.</p>
         <h3>Step 4: avalanche</h3>
         <p>In a good hash, changing one letter flips about half the output bits. Similar inputs give unrelated fingerprints, so the output leaks no clues and guessing is the only attack.</p>
         <p class="muted">In real life: Git names every commit by its hash. Download pages list a file's SHA-256 so you can check it wasn't tampered with. Websites store a hash of your password, never the password.</p>

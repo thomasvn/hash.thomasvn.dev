@@ -1,15 +1,21 @@
-# hash.thomasvn.dev
+<p align="center">
+  <img src="logo.webp" alt="A smiling padlock with a # on it" width="140" />
+</p>
 
-Explain and explore hashes simply. The site opens on a contents page; the first track is how websites store passwords, as four levels you break into: a disguise (shift letters), a lossy hash (sum mod 100), more outputs (mixing up to SHA-256), then salt and slow hashing. Each break shows what the next level fixes.
+<h1 align="center">Hashes</h1>
 
-## Running locally
+<p align="center"><i>Explain and explore hashes simply.</i> ▶ <a href="https://hash.thomasvn.dev">hash.thomasvn.dev</a></p>
+
+[![The hash.thomasvn.dev contents page](docs/screenshot.png)](https://hash.thomasvn.dev)
+
+## Run it locally
 
 ```bash
-make serve
+make serve   # then open http://127.0.0.1:8000
 ```
 
-Open http://127.0.0.1:8000. Double-clicking `index.html` won't work: browsers block ES modules from `file://`.
+Plain HTML, CSS, and one `app.js`, with no build step or dependencies. SHA-256 comes from the browser's `crypto.subtle`.
 
-## Deploying
+## Deploy
 
-Static site, no build step, no dependencies. SHA-256 comes from the browser's built-in `crypto.subtle`. Netlify serves the repo root (`netlify.toml`) at https://hash.thomasvn.dev, and pushes to `main` deploy.
+Pushes to `main` deploy to https://hash.thomasvn.dev on Netlify (`netlify.toml` publishes the repo root).
