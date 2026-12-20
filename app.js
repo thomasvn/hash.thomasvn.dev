@@ -34,7 +34,8 @@ const level = (id, users, f, explain = f) => {
     const u = q('.user').value
     const ok = u in stored && (await f(q('.pass').value, u)) === stored[u]
     q('.result').textContent = ok ? `Logged in as ${u} ✓` : `Wrong password for ${u}.`
-    if (ok && !q('.guess')) q('.win').hidden = false
+    // Levels without a guess attack are solved by logging in as the user the login box starts with
+    if (ok && !q('.guess') && u === q('.user').defaultValue) q('.win').hidden = false
   }
   // Attacker's shortcut: hash each common password and compare with every stored value
   if (q('.guess'))
@@ -63,11 +64,11 @@ const level = (id, users, f, explain = f) => {
 
 // Level 1: shift each letter by one
 const shift = (s) => s.replace(/[a-z]/g, (c) => String.fromCharCode(((num(c) % 26) + 97)))
-level('level1', { alice: 'sunshine', bob: 'dragon', carol: 'monkey' }, shift, (s) => `${s} → ${shift(s)}`)
+level('level1', { alice: 'sunshine', bob: 'dragon', carol: 'monkey', dana: 'pizza' }, shift, (s) => `${s} → ${shift(s)}`)
 
 // Level 2: add the letters, mod 100
 const sum = (s) => letters(s).reduce((t, c) => t + num(c), 0) % 100
-level('level2', { alice: 'sunshine', bob: 'dragon', carol: 'monkey' }, sum, (s) => {
+level('level2', { alice: 'sunshine', bob: 'dragon', carol: 'monkey', dana: 'pizza' }, sum, (s) => {
   const t = letters(s).reduce((t, c) => t + num(c), 0)
   return `${letters(s).map((c) => `${c}=${num(c)}`).join(' + ')} = ${t}\n${t} mod 100 = ${t % 100}`
 })

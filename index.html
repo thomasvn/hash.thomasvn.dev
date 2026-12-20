@@ -38,7 +38,7 @@
       <section id="level1">
         <h1>Level 1: Disguise</h1>
         <p>A website has to check your password without keeping it. The idea: store <b>f(password)</b>, the output of a function, instead of the password. At login, run the function again and compare.</p>
-        <p>This site's function shifts each letter by one: a → b, b → c, … z → a. Its database just leaked. <b>Log in as alice.</b></p>
+        <p>This site's function shifts each letter by one: a → b, b → c, … z → a. Its database just leaked. <b>Log in as dana.</b></p>
         <h3>The leaked database</h3>
         <table class="db"></table>
         <h3>Try the function</h3>
@@ -46,7 +46,7 @@
         <pre class="out"></pre>
         <h3>Break in</h3>
         <div class="row inputs">
-          <label>User <input class="user" value="alice" /></label>
+          <label>User <input class="user" value="dana" /></label>
           <label>Password <input class="pass" /></label>
           <button class="login">Log in</button>
         </div>
@@ -57,7 +57,7 @@
       <section id="level2">
         <h1>Level 2: Throw information away</h1>
         <p>This site turns letters into numbers (a = 1 … z = 26), adds them up, and keeps only the remainder after dividing by 100. That's <b>mod 100</b>: 109 mod 100 = 9.</p>
-        <p>Now you can't undo it, because many passwords add up to the same number. A function that squashes any input into a small, fixed-size output is a <b>hash</b>. <b>Log in as alice without knowing her password.</b></p>
+        <p>Now you can't undo it, because many passwords add up to the same number. A function that squashes any input into a small, fixed-size output is a <b>hash</b>. <b>Log in as dana without knowing her password.</b></p>
         <h3>The leaked database</h3>
         <table class="db"></table>
         <h3>Try the function</h3>
@@ -65,7 +65,7 @@
         <pre class="out"></pre>
         <h3>Break in</h3>
         <div class="row inputs">
-          <label>User <input class="user" value="alice" /></label>
+          <label>User <input class="user" value="dana" /></label>
           <label>Password <input class="pass" /></label>
           <button class="login">Log in</button>
         </div>
