@@ -3,6 +3,7 @@
 ## Next time
 
 1. **Close review of levels 3, 4, and 5**: play each one precisely, line by line, and check every number, message, and win text against what the screen shows.
+   - **Make Level 3's win math easier to follow**: the user doesn't fully follow the "h = (h × 31 + letter) mod N … N = 2²⁵⁶ ≈ 10⁷⁷ tries" block or the brute-force paragraph; make both simpler.
 2. **Rebuild Learn** in level order with the definition last; fix its errors (2^256 ≈ 10^77 is fewer than ~10^80 atoms, where mod loses information, the Luhn comparison) and use one letter notation (a = 0 in L1 vs a = 1 in L2).
 3. **Show the payoff**: scroll to the win text (below the fold on phones), make wrong answers teach ("dbu → ecv"), and stop L2's win text saying "without her password" when the player types "bag".
 

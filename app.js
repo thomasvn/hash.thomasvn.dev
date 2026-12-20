@@ -100,7 +100,7 @@ $('search').onclick = () => {
   const m = $('size').value
   if (m === 'sha') {
     out.textContent =
-      'SHA-256 has 2^256 outputs. Trying a million a second, this search would take about 10^63 years.\nThe universe is about 10^10 years old. Nobody has ever found a SHA-256 collision.'
+      'SHA-256 has 2²⁵⁶ outputs. Trying a million a second, this search would take about 10⁶³ years.\nThe universe is about 10¹⁰ years old. Nobody has ever found a SHA-256 collision.'
     return ($('level3').querySelector('.win').hidden = false)
   }
   const start = performance.now()

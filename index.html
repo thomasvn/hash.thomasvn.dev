@@ -113,7 +113,7 @@ so some inputs must share an output.</pre>
         <pre class="found">Pick a size, then search.</pre>
         <div class="win" hidden>
           <p>Each step up multiplied the tries, and SHA-256's search will never finish. With enough outputs, hunting for a collision is hopeless.</p>
-          <p>Trying inputs until one fits is <b>brute force</b>. Every extra digit of output multiplies the work, so real hashes like SHA-256 mix the input over 64 rounds into 2<sup>256</sup> possible outputs. At a billion tries a second, one hit would take about 10<sup>60</sup> years.</p>
+          <p>Trying inputs until one fits is <b>brute force</b>. Every extra digit of output multiplies the work, so real hashes like SHA-256 mix the input over 64 rounds into 2²⁵⁶ possible outputs. At a billion tries a second, one hit would take about 10⁶⁰ years.</p>
           <pre>h = (h × 31 + letter) mod N
 N outputs, a dial with N ticks → about N tries to hit one notch
 mod 100         ≈ 100 tries
@@ -140,7 +140,7 @@ SHA-256         N = 2²⁵⁶ ≈ 10⁷⁷ tries</pre>
         <pre class="attack">Each guess costs one hash to check against all 4 accounts.</pre>
         <div class="win" hidden>
           <p>You never reversed SHA-256. You guessed what people pick, and one hash of "football" opened bob and carol at once. Only dave survived, because nobody would guess his passphrase.</p>
-          <p>This is a <b>dictionary attack</b>: instead of searching 2<sup>256</sup> outputs, try the passwords people actually use. Billions of real passwords have leaked from past breaches, so the lists are long and good. And because the same password always gives the same hash, one guess checks every account at once.</p>
+          <p>This is a <b>dictionary attack</b>: instead of searching 2²⁵⁶ outputs, try the passwords people actually use. Billions of real passwords have leaked from past breaches, so the lists are long and good. And because the same password always gives the same hash, one guess checks every account at once.</p>
           <pre>f(p) = SHA-256(p)        same input → same output
 cost = guesses           one hash, compared with every row
 football → 6382deaf…  =  bob's row  =  carol's row</pre>
@@ -187,7 +187,7 @@ act → 1 + 3 + 20 = 24   collision!</pre>
         <pre>h = (h × 31 + letter) mod 100
 cat: 3 → 94 → 34
 act: 1 → 34 → 74</pre>
-        <p>Each letter's effect now depends on everything before it. SHA-256 follows the same recipe with 64 rounds of mixing and 2<sup>256</sup> possible outputs, more than the number of atoms in the observable universe.</p>
+        <p>Each letter's effect now depends on everything before it. SHA-256 follows the same recipe with 64 rounds of mixing and 2²⁵⁶ possible outputs, more than the number of atoms in the observable universe.</p>
         <h3>Step 4: avalanche</h3>
         <p>In a good hash, changing one letter flips about half the output bits. Similar inputs give unrelated fingerprints, so the output leaks no clues and guessing is the only attack.</p>
         <p class="muted">In real life: Git names every commit by its hash. Download pages list a file's SHA-256 so you can check it wasn't tampered with. Websites store a hash of your password, never the password.</p>
