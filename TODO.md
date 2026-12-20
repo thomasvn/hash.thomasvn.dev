@@ -6,6 +6,8 @@
 - [x] **Level 1 target**: the challenge is to log in as dana, not alice, so the player applies the pattern themselves. Level 2 had the same issue (its 109 mod 100 = 9 example is alice's stored value), so it targets dana too. Levels 3 and 4 attack everyone at once, so they stay.
 - [x] **Level 1 password**: dana's password is the three-letter "cat" (stored "dbu"), so decoding the shift takes less mental work.
 - [ ] **Logo**: Revisit the logo. Current one is a placeholder; I want something slicker, cooler, and cuter.
+- [x] **Shorter intro**: the landing text is "Explain and explore hashes simply. It started at a dinner party about post-quantum cryptography."
+- [x] **No beta tag**: removed the "beta" label next to the title.
 
 ## Later
 

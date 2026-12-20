@@ -22,13 +22,6 @@ aside h1 a {
   text-decoration: none;
 }
 
-.beta {
-  font-size: 0.45em;
-  font-weight: normal;
-  font-style: italic;
-  vertical-align: super;
-}
-
 aside p {
   margin: 0.25em 0 0.5em;
   font-style: italic;
