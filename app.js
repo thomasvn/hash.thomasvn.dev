@@ -14,8 +14,9 @@ const show = () => {
   document.querySelectorAll('main > section').forEach((s) => (s.hidden = s.id !== id))
   // Inner pages get a one-line masthead: Hashes / Passwords / 1. Shift letters
   document.body.classList.toggle('home', id === 'home')
-  const page = document.querySelector(`nav a[href="#${id}"]`)
-  $('crumb').innerHTML = page ? ` / <a href="#">${id.startsWith('level') ? 'Passwords' : 'Learn'}</a> / ${page.textContent}` : ''
+  const page = document.querySelector(`#home a[href="#${id}"]`)
+  const level = id.startsWith('level')
+  $('crumb').innerHTML = page ? ` / <a href="#">${level ? 'Passwords' : 'Learn'}</a> / ${level ? id.slice(5) + '. ' : ''}${page.textContent}` : ''
   scrollTo(0, 0)
 }
 addEventListener('hashchange', show)

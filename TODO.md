@@ -22,6 +22,7 @@
 - [x] **Level names**: level 1 is "Shift letters" and level 2 is "Remainder (mod 100)".
 - [x] **Five levels, one aha each**: Shift letters (can be undone), Remainder (mod 100) (many inputs share an output), Bigger outputs (collision search grows hopeless), Guess common passwords (dictionary attack; identical passwords fall together), Salt and slow (each user and each guess costs more).
 - [x] **Teach after play**: every win text adds a short roots-of-cryptography paragraph (Caesar cipher, pigeonhole principle, brute force, dictionary attack, salting and key stretching) and a small monospace math block.
+- [x] **No nav**: the landing page drops the Play/Learn nav; the contents list is the way in, and level pages keep the "Hashes / Passwords / N. Name" breadcrumb.
 
 ## Later
 
