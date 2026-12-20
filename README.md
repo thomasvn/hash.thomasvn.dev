@@ -4,11 +4,7 @@
 
 <h1 align="center">Hashes</h1>
 
-<p align="center"><i>Explain and explore hashes simply.</i></p>
-
-<p align="center"><b><a href="https://hash.thomasvn.dev">▶ Play at hash.thomasvn.dev</a></b></p>
-
-A website's password database just leaked. Can you break in? Each level stores passwords a little more cleverly, from shifting letters to salted SHA-256, and each crack you pull off shows why the next trick exists. No math background needed, just a browser and a bit of curiosity.
+<p align="center"><i>Explain and explore hashes simply.</i> ▶ <a href="https://hash.thomasvn.dev">hash.thomasvn.dev</a></p>
 
 [![The hash.thomasvn.dev contents page](docs/screenshot.png)](https://hash.thomasvn.dev)
 
