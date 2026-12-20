@@ -25,9 +25,6 @@ aside h1 a {
 body:not(.home) aside h1 {
   font-size: 1em;
   font-weight: normal;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 body:not(.home) aside p {
@@ -66,8 +63,7 @@ button {
   font-size: 0.9em;
 }
 
-.row,
-.buttons {
+.row {
   margin: 0.5em 0;
 }
 

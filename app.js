@@ -41,14 +41,16 @@ const level = (id, users, f, explain = f) => {
   q('.try').oninput = async () => (q('.out').textContent = await explain(q('.try').value))
   if (q('.login'))
     q('.login').onclick = async () => {
-      const u = q('.user').value
-      const ok = u in stored && letters(q('.pass').value).length > 0 && (await f(q('.pass').value, u)) === stored[u]
+      // Forgive capitals and stray spaces, but an empty password (sum 0) must not open dana's 0 in level 2
+      const u = q('.user').value.trim().toLowerCase()
+      const p = q('.pass').value.trim().toLowerCase()
+      const ok = u in stored && letters(p).length > 0 && (await f(p, u)) === stored[u]
       q('.result').textContent = ok ? `Logged in as ${u} ✓` : `Wrong password for ${u}.`
       // Solved by logging in as the user the login box starts with
       if (ok && u === q('.user').defaultValue) q('.win').hidden = false
     }
   draw()
-  return { q, stored, cracked, table, draw }
+  return { q, f, stored, cracked, table, draw }
 }
 
 // Level 1: shift each letter by one
@@ -61,7 +63,7 @@ const users2 = { alice: 'sunshine', bob: 'dragon', carol: 'monkey', dana: 'bag' 
 level('level2', users2, (s) => total(s) % 10, (s) =>
   `${letters(s).map((c) => `${c}=${num(c)}`).join(' + ')} = ${total(s)}\nlast digit: ${total(s) % 10}`)
 
-// The dial: ticks 0–9, a notch per stored value, and a hand that turns 36° per letter point as you type the password, keeping whole laps
+// Dial: ticks 0–9, a notch per stored value; the hand turns 36° per letter point and keeps whole laps
 const pt = (v, r) => [150 + r * Math.sin(v * Math.PI / 5), 95 - r * Math.cos(v * Math.PI / 5)]
 const line = ([x1, y1], [x2, y2], w = 1) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="${w}"/>`
 const notches = {}
@@ -80,9 +82,10 @@ dial.innerHTML = svg + line([150, 95], [150, 60], 2).replace('<line', '<line cla
 const turn = (s) => (dial.querySelector('.hand').style.transform = `rotate(${total(s) * 36}deg)`)
 $('level2').querySelector('.pass').oninput = (e) => turn(e.target.value)
 
-// Level 3: multiply as you go with a bigger remainder, then SHA-256 (collision search only)
-// New passwords: sunshine and dragon were already decoded in level 1. Bob and carol share one.
+// Levels 3–5 share new passwords, since level 1 decodes the old ones. Bob and carol share one.
 const users = { alice: 'letmein', bob: 'football', carol: 'football', dave: 'velvet otter tax mailbox' }
+
+// Level 3: multiply as you go, mod N, or SHA-256
 const mix = (s, m) => letters(s).reduce((h, c) => (h * 31 + num(c)) % m, 0)
 const hash3 = async (s) => ($('size').value === 'sha' ? sha256(s) : mix(s, +$('size').value))
 const l3 = level('level3', users, hash3)
@@ -118,13 +121,12 @@ const slow = async (s, u) => {
 }
 const l5 = level('level5', users, slow, async (s) => `"${salts.alice}" + "${s}", hashed 1,000 times → ${(await slow(s, 'alice')).slice(5)}`)
 
-// Guess box: hash each guess and check it against every account. Without salt, one hash covers every row;
-// with salt, every user needs their own slow hash (1,000 SHA-256 rounds).
+// Guess box: without salt one hash covers every row; with salt each user needs their own slow hash
 const time = (secs) =>
   secs < 120 ? `${Math.round(secs)} seconds` : secs < 7200 ? `${Math.round(secs / 60)} minutes`
     : secs < 172800 ? `${Math.round(secs / 3600)} hours` : secs < 3.15e7 ? `${Math.round(secs / 86400)} days` : `${Math.round(secs / 3.15e7)} years`
-const crack = (l, f, { salted, win }) => {
-  const { q } = l
+const crack = (l, { salted, win }) => {
+  const { q, f } = l
   let guesses = 0, hashes = 0, misses = 0
   const attempt = async (words) => {
     q('.attack').textContent = 'Hashing…'
@@ -136,7 +138,7 @@ const crack = (l, f, { salted, win }) => {
       for (const u in l.stored) {
         const key = salted ? u : ''
         if (!(key in memo)) (memo[key] = await f(p, u)), (cost += salted ? 1000 : 1)
-        if (memo[key] === l.stored[u] && !l.cracked.has(u)) l.cracked.add(u), hits.push(`${u} ("${p}")`)
+        if (memo[key] === l.stored[u]) l.cracked.add(u), hits.push(`${u} ("${p}")`)
       }
     }
     const secs = (performance.now() - start) / 1000
@@ -161,5 +163,5 @@ const crack = (l, f, { salted, win }) => {
   }
   q('.list').onclick = () => attempt(common)
 }
-crack(l4, sha256, { salted: false, win: () => l4.cracked.size >= 3 })
-crack(l5, slow, { salted: true, win: () => l5.cracked.size >= 1 })
+crack(l4, { salted: false, win: () => l4.cracked.size >= 3 })
+crack(l5, { salted: true, win: () => l5.cracked.size >= 1 })
