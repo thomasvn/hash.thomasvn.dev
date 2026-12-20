@@ -1,6 +1,6 @@
 # hash.thomasvn.dev
 
-How hashes and one-way functions work. Play first (find collisions, crack a hash, lock and unlock with toy RSA, clock math), then learn why in short lessons you can check by hand.
+How websites store passwords, as four levels you break into: a disguise (shift letters), a lossy hash (sum mod 100), more outputs (mixing up to SHA-256), then salt and slow hashing. Each break shows what the next level fixes.
 
 ## Running locally
 
@@ -12,4 +12,4 @@ Open http://127.0.0.1:8000. Double-clicking `index.html` won't work: browsers bl
 
 ## Deploying
 
-Static site, no build step, no dependencies. SHA-256 comes from the browser's built-in `crypto.subtle`.
+Static site, no build step, no dependencies. SHA-256 comes from the browser's built-in `crypto.subtle`. Netlify serves the repo root (`netlify.toml`) at https://hash.thomasvn.dev, and pushes to `main` deploy.
